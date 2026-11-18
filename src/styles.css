@@ -661,3 +661,53 @@
     -webkit-text-fill-color: var(--brand-orange);
   }
 }
+
+/* ── Traffic IQ presenter page ── */
+.tiq-bg {
+  background-color: #f4f7fb;
+  color: #0b1220;
+}
+.tiq-card {
+  background-color: #ffffff;
+  border: 1px solid #d7e0ef;
+}
+.tiq-border {
+  border-color: #d7e0ef;
+}
+.tiq-muted {
+  color: #5b6b86;
+}
+.tiq-btn {
+  background-color: #2b56e1;
+  color: #ffffff;
+}
+.tiq-btn:hover {
+  filter: brightness(1.08);
+}
+.tiq-chip {
+  background-color: #e8eefc;
+  color: #2b56e1;
+}
+.tiq-chip-muted {
+  background-color: #eef1f6;
+  color: #5b6b86;
+}
+.tiq-say {
+  background-color: #fbf6ee;
+  border-left: 3px solid #d9a441;
+}
+.tiq-sticky {
+  background-color: rgba(244, 247, 251, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #d7e0ef;
+}
+.tiq-nav-link {
+  color: #5b6b86;
+}
+.tiq-nav-link:hover {
+  color: #2b56e1;
+}
+.tiq-nav-link.is-active {
+  color: #2b56e1;
+  font-weight: 700;
+}

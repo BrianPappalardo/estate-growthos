@@ -17,6 +17,7 @@ import { Route as Leadli1RouteImport } from './routes/leadli-1'
 import { Route as Leadli2RouteImport } from './routes/leadli-2'
 import { Route as Leadli3RouteImport } from './routes/leadli-3'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SowellTrafficiqDemoRouteImport } from './routes/sowell-trafficiq-demo'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as WhatsNewRouteImport } from './routes/whats-new'
 import { Route as ApiChangelogRouteImport } from './routes/api/changelog'
@@ -64,6 +65,11 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SowellTrafficiqDemoRoute = SowellTrafficiqDemoRouteImport.update({
+  id: '/sowell-trafficiq-demo',
+  path: '/sowell-trafficiq-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ThankYouRoute = ThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
   '/signup': typeof SignupRoute
+  '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
   '/whats-new': typeof WhatsNewRoute
   '/api/changelog': typeof ApiChangelogRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
   '/signup': typeof SignupRoute
+  '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
   '/whats-new': typeof WhatsNewRoute
   '/api/changelog': typeof ApiChangelogRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
   '/signup': typeof SignupRoute
+  '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
   '/whats-new': typeof WhatsNewRoute
   '/api/changelog': typeof ApiChangelogRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/leadli-2'
     | '/leadli-3'
     | '/signup'
+    | '/sowell-trafficiq-demo'
     | '/thank-you'
     | '/whats-new'
     | '/api/changelog'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/leadli-2'
     | '/leadli-3'
     | '/signup'
+    | '/sowell-trafficiq-demo'
     | '/thank-you'
     | '/whats-new'
     | '/api/changelog'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/leadli-2'
     | '/leadli-3'
     | '/signup'
+    | '/sowell-trafficiq-demo'
     | '/thank-you'
     | '/whats-new'
     | '/api/changelog'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   Leadli2Route: typeof Leadli2Route
   Leadli3Route: typeof Leadli3Route
   SignupRoute: typeof SignupRoute
+  SowellTrafficiqDemoRoute: typeof SowellTrafficiqDemoRoute
   ThankYouRoute: typeof ThankYouRoute
   WhatsNewRoute: typeof WhatsNewRoute
   ApiChangelogRoute: typeof ApiChangelogRoute
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sowell-trafficiq-demo': {
+      id: '/sowell-trafficiq-demo'
+      path: '/sowell-trafficiq-demo'
+      fullPath: '/sowell-trafficiq-demo'
+      preLoaderRoute: typeof SowellTrafficiqDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thank-you': {
@@ -333,6 +353,7 @@ const rootRouteChildren: RootRouteChildren = {
   Leadli2Route: Leadli2Route,
   Leadli3Route: Leadli3Route,
   SignupRoute: SignupRoute,
+  SowellTrafficiqDemoRoute: SowellTrafficiqDemoRoute,
   ThankYouRoute: ThankYouRoute,
   WhatsNewRoute: WhatsNewRoute,
   ApiChangelogRoute: ApiChangelogRoute,

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/whats-new")({
       {
         name: "description",
         content:
-          "Eight major Leadli releases in the last cycle — outbound AI agents that reactivate cold leads, a built-in creator studio, native project management, payments that sync with your orders, and flat-rate AI from $40/mo.",
+          "You already know how Leadli gets you clients. Now it runs the whole business — custom objects, projects, tickets with SLAs, industry operations, loyalty and rewards, meeting rooms, and a staff of AI.",
       },
       {
         property: "og:title",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/whats-new")({
       {
         property: "og:description",
         content:
-          "Your Leadli just got a serious upgrade — and it's all already in your account. See the major AI, automation, and commerce releases.",
+          "Everything after the sale is now in your account — projects, support tickets, industry operations, loyalty and rewards, meeting rooms, and seven AI teammates.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

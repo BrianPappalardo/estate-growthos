@@ -1,15 +1,7 @@
 import { ArrowRight, Sparkles, ChevronRight, Check } from "lucide-react";
 import { SquiggleField, TONES } from "./frame";
 
-const ONE_POINT_OH = [
-  "Get found",
-  "Capture the lead",
-  "Book the appointment",
-  "Follow up",
-  "Close the matter",
-];
-
-const TWO_POINT_OH = [
+const NEW_IN_ACCOUNT = [
   "Customize the whole system",
   "Run projects and tasks",
   "Support tickets with SLAs",
@@ -48,9 +40,11 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           </div>
 
           <h1 className="v2-rise text-[38px] sm:text-6xl lg:text-[76px] font-black tracking-[-0.03em] leading-[0.98]">
-            <span className="block text-[var(--v2-text)]">1.0 won you the work.</span>
+            <span className="block text-[var(--v2-text)]">
+              You already know how Leadli gets you clients.
+            </span>
             <span className="block" style={{ color: "var(--v2-accent)" }}>
-              2.0 runs the business.
+              Now it runs the whole business.
             </span>
           </h1>
 
@@ -58,17 +52,18 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
             className="v2-rise mt-7 text-lg sm:text-xl text-[var(--v2-muted)] leading-relaxed max-w-2xl"
             style={{ animationDelay: "0.1s" }}
           >
-            Leadli 1.0 was built to get you found, capture the lead, and book the appointment. 2.0
-            is built to run the rest of it — your projects, your support queue, your industry
-            operations, and a staff of AI that never clocks out. Built for the way small businesses
-            actually run, and customizable down to the object.
+            Everything that got you found, captured, and booked is still doing its job. What&apos;s
+            new is everything after the sale — your projects, your support queue, your industry
+            operations, your meeting rooms, and a staff of AI that never clocks out. Built for the
+            way small businesses actually run, and customizable down to the object.
           </p>
 
           <p
             className="v2-rise mt-4 text-sm sm:text-base text-[var(--v2-muted)]/75 leading-relaxed max-w-2xl"
             style={{ animationDelay: "0.14s" }}
           >
-            No downloads. No new subscriptions. Nothing to install. It's already in your account.
+            No downloads. No new subscriptions. Nothing to install. It&apos;s already in your
+            account.
           </p>
 
           <div
@@ -97,82 +92,42 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           </div>
         </div>
 
-        {/* ── 1.0 → 2.0 transformation ── */}
+        {/* ── What landed in your account ── */}
         <div
-          className="v2-rise mt-14 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-3 lg:gap-5 items-stretch"
-          style={{ animationDelay: "0.26s" }}
+          className="v2-rise mt-14 rounded-2xl p-6 sm:p-8"
+          style={{
+            background: "color-mix(in oklab, var(--v2-accent) 7%, var(--v2-surface))",
+            border: "1px solid color-mix(in oklab, var(--v2-accent) 38%, transparent)",
+          }}
         >
-          <div
-            className="rounded-2xl p-5 sm:p-6"
-            style={{
-              background: "color-mix(in oklab, var(--v2-surface) 55%, transparent)",
-              border: "1px solid var(--v2-border)",
-            }}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--v2-muted)]">
-                Leadli 1.0
-              </span>
-              <span className="text-[11px] font-bold text-[var(--v2-muted)]">Win the work</span>
-            </div>
-            <ul className="mt-4 space-y-2">
-              {ONE_POINT_OH.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-sm text-[var(--v2-muted)]">
-                  <Check className="w-3.5 h-3.5 shrink-0 opacity-50" strokeWidth={3} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex items-center justify-center py-1 lg:py-0">
-            <div
-              className="w-11 h-11 rounded-full flex items-center justify-center"
-              style={{
-                background: "color-mix(in oklab, var(--v2-accent) 16%, transparent)",
-                border: "1px solid color-mix(in oklab, var(--v2-accent) 45%, transparent)",
-                color: "var(--v2-accent)",
-              }}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span
+              className="text-[10px] font-black uppercase tracking-[0.2em]"
+              style={{ color: "var(--v2-accent)" }}
             >
-              <ArrowRight className="w-5 h-5" />
-            </div>
+              New in your account
+            </span>
+            <span className="text-[11px] font-bold text-[var(--v2-muted)]">
+              Already switched on — nothing to buy
+            </span>
           </div>
 
-          <div
-            className="rounded-2xl p-5 sm:p-6"
-            style={{
-              background: "color-mix(in oklab, var(--v2-accent) 8%, var(--v2-surface))",
-              border: "1px solid color-mix(in oklab, var(--v2-accent) 42%, transparent)",
-            }}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <span
-                className="text-[10px] font-black uppercase tracking-[0.2em]"
-                style={{ color: "var(--v2-accent)" }}
-              >
-                Leadli 2.0
-              </span>
-              <span className="text-[11px] font-bold" style={{ color: "var(--v2-accent)" }}>
-                Run the business
-              </span>
-            </div>
-            <ul className="mt-4 space-y-2">
-              {TWO_POINT_OH.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-sm text-[var(--v2-text)]">
-                  <span
-                    className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
-                    style={{
-                      background: "color-mix(in oklab, var(--v2-accent) 26%, transparent)",
-                      color: "var(--v2-accent)",
-                    }}
-                  >
-                    <Check className="w-2.5 h-2.5" strokeWidth={4} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-3">
+            {NEW_IN_ACCOUNT.map((item) => (
+              <li key={item} className="flex items-center gap-2.5 text-sm text-[var(--v2-text)]">
+                <span
+                  className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
+                  style={{
+                    background: "color-mix(in oklab, var(--v2-accent) 26%, transparent)",
+                    color: "var(--v2-accent)",
+                  }}
+                >
+                  <Check className="w-2.5 h-2.5" strokeWidth={4} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* ── Stats ── */}

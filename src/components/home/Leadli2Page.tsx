@@ -15,7 +15,7 @@ import { AiStaff } from "./leadli2/AiStaff";
 
 const NAV = [
   { id: "customize", label: "Customize" },
-  { id: "operate", label: "Run it" },
+  { id: "operate", label: "Run Your Business" },
   { id: "industry", label: "Industries" },
   { id: "reward", label: "Rewards" },
   { id: "ai", label: "AI staff" },

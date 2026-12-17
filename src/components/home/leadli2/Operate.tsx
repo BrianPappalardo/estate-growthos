@@ -398,7 +398,7 @@ export function Operate() {
       <div className="absolute inset-0 v2-grid-bg opacity-25 pointer-events-none" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
         <SectionHead
-          eyebrow="02 · Run it"
+          eyebrow="02 · Run Your Business"
           title={
             <>
               Automation <span style={{ color: "var(--v2-accent)" }}>after the sale.</span>

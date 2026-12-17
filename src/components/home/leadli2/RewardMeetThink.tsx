@@ -12,8 +12,10 @@ import {
   PenTool,
   Link2,
   Play,
+  Hand,
+  PhoneOff,
 } from "lucide-react";
-import { AppWindow, SectionHead, Panel, Chip, Avatar, TONES, type Tone } from "./frame";
+import { SectionHead, Panel, Chip, TONES, type Tone } from "./frame";
 
 function LoyaltyCard() {
   return (
@@ -139,84 +141,152 @@ function GiftCardPanel() {
   );
 }
 
+const ROOM_TILES: { initials: string; name: string; tone: Tone; speaking?: boolean }[] = [
+  { initials: "RA", name: "R. Alvarez", tone: "blue", speaking: true },
+  { initials: "MC", name: "Maya C.", tone: "accent" },
+  { initials: "SB", name: "Scott B.", tone: "green" },
+  { initials: "YO", name: "You", tone: "violet" },
+];
+
+const ROOM_CONTROLS = [
+  { icon: Mic, label: "Mic" },
+  { icon: Video, label: "Camera" },
+  { icon: MonitorUp, label: "Present" },
+  { icon: Circle, label: "Record" },
+  { icon: Hand, label: "Raise hand" },
+];
+
 function MeetingRoomMock() {
   return (
-    <AppWindow title="Leadli — Meeting room">
-      <div className="p-4 sm:p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[12px] font-black text-[var(--v2-ui-text)]">
-            Alvarez trust review — Room 2
+    <div
+      className="rounded-2xl overflow-hidden"
+      style={{
+        background: "var(--v2-bg-2)",
+        border: "1px solid var(--v2-ui-line)",
+        boxShadow: "0 60px 120px -55px rgba(0,0,0,0.95)",
+      }}
+    >
+      {/* ── Meet-style top bar ── */}
+      <div
+        className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-6 py-3"
+        style={{
+          borderBottom: "1px solid color-mix(in oklab, var(--v2-ui-line) 65%, transparent)",
+        }}
+      >
+        <span className="text-[13px] sm:text-sm font-bold text-[var(--v2-text)]">
+          Alvarez trust review
+        </span>
+        <Chip tone="muted">Room 2</Chip>
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <span
+            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-black"
+            style={{
+              background: TONES.rose.bg,
+              color: TONES.rose.color,
+              border: `1px solid ${TONES.rose.border}`,
+            }}
+          >
+            <Circle className="w-2 h-2" /> REC 18:42
           </span>
-          <Chip tone="rose">
-            <Circle className="w-2 h-2" /> Live · 18:42
-          </Chip>
-          <span className="ml-auto text-[10px] font-bold text-[var(--v2-ui-muted)]">
-            Recording on
-          </span>
+          <span className="text-[10px] font-bold text-[var(--v2-ui-muted)]">4 in the room</span>
         </div>
+      </div>
 
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
-          {[
-            ["MC", "Maya C.", "accent" as Tone],
-            ["RA", "R. Alvarez", "blue" as Tone],
-            ["SB", "Scott B.", "green" as Tone],
-            ["PS", "Priya S.", "violet" as Tone],
-          ].map(([initials, name, tone]) => (
-            <div
-              key={name}
-              className="rounded-lg p-2.5 flex flex-col items-center gap-1.5"
-              style={{ background: "var(--v2-ui-panel)", border: "1px solid var(--v2-ui-line)" }}
-            >
-              <span
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-black"
+      {/* ── Stage ── */}
+      <div className="p-3 sm:p-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+          {ROOM_TILES.map(({ initials, name, tone, speaking }) => {
+            const t = TONES[tone];
+            return (
+              <div
+                key={name}
+                className="relative rounded-xl overflow-hidden aspect-[16/10] flex items-center justify-center"
                 style={{
-                  background: TONES[tone as Tone].bg,
-                  color: TONES[tone as Tone].color,
-                  border: `1px solid ${TONES[tone as Tone].border}`,
+                  background:
+                    "linear-gradient(160deg, color-mix(in oklab, var(--v2-surface) 80%, var(--v2-bg-2)), var(--v2-bg-2))",
+                  border: `1px solid ${speaking ? t.border : "color-mix(in oklab, var(--v2-ui-line) 75%, transparent)"}`,
+                  boxShadow: speaking
+                    ? `0 0 0 1px ${t.border}, 0 0 34px -12px ${t.color}`
+                    : undefined,
                 }}
               >
-                {initials}
-              </span>
-              <span className="text-[9px] font-semibold text-[var(--v2-ui-text)] truncate w-full text-center">
-                {name}
-              </span>
-            </div>
-          ))}
-        </div>
+                <span
+                  className="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full flex items-center justify-center text-base sm:text-lg font-black"
+                  style={{
+                    background: t.bg,
+                    color: t.color,
+                    border: `1px solid ${t.border}`,
+                  }}
+                >
+                  {initials}
+                </span>
 
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {[
-            { icon: Video, label: "Camera" },
-            { icon: Mic, label: "Mic" },
-            { icon: MonitorUp, label: "Share screen" },
-            { icon: Circle, label: "Record" },
-          ].map(({ icon: Icon, label }) => (
+                <span
+                  className="absolute left-2 bottom-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold"
+                  style={{
+                    background: "color-mix(in oklab, var(--v2-bg-2) 80%, transparent)",
+                    color: "var(--v2-text)",
+                    border: "1px solid color-mix(in oklab, var(--v2-ui-line) 60%, transparent)",
+                  }}
+                >
+                  {name}
+                </span>
+
+                <span
+                  className="absolute right-2 bottom-2 w-5 h-5 rounded-full flex items-center justify-center"
+                  style={{
+                    background: "color-mix(in oklab, var(--v2-bg-2) 80%, transparent)",
+                    color: "var(--v2-ui-muted)",
+                  }}
+                >
+                  <Mic className="w-2.5 h-2.5" />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── Meet-style control bar ── */}
+      <div className="px-3 sm:px-5 pb-4 sm:pb-5">
+        <div
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 rounded-2xl px-3 py-2.5"
+          style={{
+            background: "color-mix(in oklab, var(--v2-ui-panel) 90%, transparent)",
+            border: "1px solid var(--v2-ui-line)",
+          }}
+        >
+          {ROOM_CONTROLS.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[10px] font-bold"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full"
+              title={label}
               style={{
                 background: "var(--v2-ui-panel-2)",
                 border: "1px solid var(--v2-ui-line)",
-                color: "var(--v2-ui-text)",
+                color: "var(--v2-text)",
               }}
             >
-              <Icon className="w-3 h-3" /> {label}
+              <Icon className="w-4 h-4" />
             </span>
           ))}
           <span
-            className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-black"
-            style={{ background: "var(--v2-accent)", color: "#1a1206" }}
+            className="w-px h-6 mx-1"
+            style={{ background: "color-mix(in oklab, var(--v2-ui-line) 80%, transparent)" }}
+          />
+          <span
+            className="inline-flex items-center gap-2 px-4 h-10 rounded-full text-[11px] font-black"
+            style={{
+              background: TONES.rose.color,
+              color: "var(--v2-bg-2)",
+              boxShadow: `0 0 30px -10px ${TONES.rose.color}`,
+            }}
           >
-            Join room
+            <PhoneOff className="w-3.5 h-3.5" /> Leave
           </span>
         </div>
-
-        <p className="mt-3 text-[10px] leading-relaxed text-[var(--v2-ui-muted)]">
-          No downloads, no links to chase. The room lives on the matter, and the recording lands on
-          the contact when the call ends.
-        </p>
       </div>
-    </AppWindow>
+    </div>
   );
 }
 
@@ -396,38 +466,38 @@ export function RewardMeetThink() {
             eyebrow="05 · Meet in it"
             title={
               <>
-                The meeting room is{" "}
-                <span style={{ color: "var(--v2-rose)" }}>inside the record.</span>
+                Meet with your clients{" "}
+                <span style={{ color: "var(--v2-rose)" }}>right inside Leadli.</span>
               </>
             }
             intro="No separate video subscription, no calendar link to hunt down. Open the matter, open the room, and the recording files itself where the work lives."
           />
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-8">
-              <MeetingRoomMock />
-            </div>
-            <div className="lg:col-span-4 space-y-3">
-              {[
-                ["Browser-based", "Nobody installs anything. Guests join from a link."],
-                [
-                  "Records to the record",
-                  "The clip lands on the contact and the matter automatically.",
-                ],
-                ["One less subscription", "Drop the standalone video tool you're paying for."],
-              ].map(([t, d]) => (
-                <div
-                  key={t}
-                  className="rounded-xl p-4"
-                  style={{
-                    background: "color-mix(in oklab, var(--v2-surface) 60%, transparent)",
-                    border: "1px solid var(--v2-border)",
-                  }}
-                >
-                  <div className="text-sm font-bold text-[var(--v2-text)]">{t}</div>
-                  <div className="mt-1 text-xs leading-relaxed text-[var(--v2-muted)]">{d}</div>
-                </div>
-              ))}
-            </div>
+
+          <div className="mt-8">
+            <MeetingRoomMock />
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              ["Browser-based", "Nobody installs anything. Guests join from a link."],
+              [
+                "Records to the record",
+                "The clip lands on the contact and the matter automatically.",
+              ],
+              ["One less subscription", "Drop the standalone video tool you're paying for."],
+            ].map(([t, d]) => (
+              <div
+                key={t}
+                className="rounded-xl p-4"
+                style={{
+                  background: "color-mix(in oklab, var(--v2-surface) 60%, transparent)",
+                  border: "1px solid var(--v2-border)",
+                }}
+              >
+                <div className="text-sm font-bold text-[var(--v2-text)]">{t}</div>
+                <div className="mt-1 text-xs leading-relaxed text-[var(--v2-muted)]">{d}</div>
+              </div>
+            ))}
           </div>
         </div>
 

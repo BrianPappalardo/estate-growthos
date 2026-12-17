@@ -10,7 +10,7 @@ export const Route = createFileRoute("/whats-new")({
       {
         name: "description",
         content:
-          "You already use Leadli to market your business and close the sale. Now manage everything that comes after — custom objects, projects, tickets with SLAs, industry operations, loyalty and rewards, meeting rooms, and a staff of AI.",
+          "The work after the sale is still the business. The same automation that lands a new client now runs your projects, support queue, industry operations, meeting rooms, and a staff of AI.",
       },
       {
         property: "og:title",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/whats-new")({
       {
         property: "og:description",
         content:
-          "Everything after the sale is now in your account — projects, support tickets, industry operations, loyalty and rewards, meeting rooms, and seven AI teammates.",
+          "The work after the sale is still the business — projects, support tickets, industry operations, loyalty and rewards, meeting rooms, and seven AI teammates, all in your account.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

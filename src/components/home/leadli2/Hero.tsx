@@ -40,11 +40,9 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           </div>
 
           <h1 className="v2-rise text-[38px] sm:text-6xl lg:text-[76px] font-black tracking-[-0.03em] leading-[0.98]">
-            <span className="block text-[var(--v2-text)]">
-              You know how Leadli gets you clients.
-            </span>
+            <span className="block text-[var(--v2-text)]">The work after the sale</span>
             <span className="block" style={{ color: "var(--v2-accent)" }}>
-              Now it runs the whole business.
+              is still the business.
             </span>
           </h1>
 
@@ -52,10 +50,9 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
             className="v2-rise mt-7 text-lg sm:text-xl text-[var(--v2-muted)] leading-relaxed max-w-2xl"
             style={{ animationDelay: "0.1s" }}
           >
-            You already use Leadli to market your business and close the sale. Now manage everything
-            that comes after — your projects, your support queue, your industry operations, your
-            meeting rooms, and a staff of AI that never clocks out. Built for the way small
-            businesses actually run, and customizable down to the object.
+            The same powerful automation that helps you land a new client now helps you manage your
+            entire business — your projects, your support queue, your industry operations, your
+            meeting rooms, and a staff of AI that never clocks out.
           </p>
 
           <p

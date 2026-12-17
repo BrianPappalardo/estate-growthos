@@ -40,7 +40,7 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           </div>
 
           <h1 className="v2-rise text-[38px] sm:text-6xl lg:text-[76px] font-black tracking-[-0.03em] leading-[0.98]">
-            <span className="block text-[var(--v2-text)]">Automation after the sale.</span>
+            <span className="block text-[var(--v2-text)]">Buckle up. We're going deeper. </span>
           </h1>
 
           <p

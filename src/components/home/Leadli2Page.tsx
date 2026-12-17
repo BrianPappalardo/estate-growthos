@@ -60,7 +60,7 @@ export function Leadli2Page() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 shrink-0">
-            <FlyingLeapLogo className="h-9" />
+            <FlyingLeapLogo className="h-9" variant="light" />
             <span
               className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider"
               style={{
@@ -178,7 +178,7 @@ export function Leadli2Page() {
         style={{ borderTop: "1px solid var(--v2-border)", background: "var(--v2-bg-2)" }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <FlyingLeapLogo className="h-9" />
+          <FlyingLeapLogo className="h-9" variant="light" />
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] font-semibold text-[var(--v2-muted)]">
             <a href="/leadli" className="hover:text-[var(--v2-text)] transition-colors">
               Leadli

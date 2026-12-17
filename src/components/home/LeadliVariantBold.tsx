@@ -25,8 +25,8 @@ export function LeadliVariantBold() {
       {/* HEADER */}
       <header className="sticky top-0 z-40 bg-[#111111] text-white border-b-4 border-[#f15a24]">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center [&_img]:brightness-0 [&_img]:invert">
-            <FlyingLeapLogo className="h-9" />
+          <Link to="/" className="flex items-center">
+            <FlyingLeapLogo className="h-9" variant="light" />
           </Link>
           <div className="hidden md:flex items-center gap-6 text-[13px] font-bold uppercase tracking-wide text-white/80">
             <Link to="/" className="hover:text-[#f15a24]">

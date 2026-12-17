@@ -94,14 +94,8 @@ function FeatureDetailPage() {
             <Link to="/" className="hover:text-[#3344b8] transition-colors">
               Home
             </Link>
-            <Link
-              to="/estate-planning"
-              className="hover:text-[#3344b8] transition-colors inline-flex items-center gap-1.5"
-            >
-              <span>Estate Planning</span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm bg-amber-100 text-amber-900 border border-amber-300">
-                Vertical
-              </span>
+            <Link to="/estate-planning" className="hover:text-[#3344b8] transition-colors">
+              Estate Planning
             </Link>
             <Link to="/leadli" className="hover:text-[#3344b8] transition-colors">
               Leadli

@@ -9,10 +9,21 @@ const DISMISS_KEY = "leadli2-banner-dismissed";
  * Renders at the very top of a page (above the sticky header).
  * Dismissal persists in localStorage for ~30 days.
  */
-export function Leadli2Banner({ dark = false }: { dark?: boolean }) {
+export function Leadli2Banner({
+  dark = false,
+  persistent = false,
+}: {
+  dark?: boolean;
+  /** When true the banner always shows and cannot be dismissed (used on /leadli). */
+  persistent?: boolean;
+}) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    if (persistent) {
+      setShow(true);
+      return;
+    }
     try {
       const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) ?? "0");
       // Re-show after 30 days
@@ -22,7 +33,7 @@ export function Leadli2Banner({ dark = false }: { dark?: boolean }) {
     } catch {
       setShow(true);
     }
-  }, []);
+  }, [persistent]);
 
   const dismiss = () => {
     try {
@@ -71,13 +82,15 @@ export function Leadli2Banner({ dark = false }: { dark?: boolean }) {
             <ArrowRight className="w-3 h-3" />
           </Link>
 
-          <button
-            onClick={dismiss}
-            aria-label="Dismiss announcement"
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
+          {!persistent && (
+            <button
+              onClick={dismiss}
+              aria-label="Dismiss announcement"
+              className="absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
     </div>

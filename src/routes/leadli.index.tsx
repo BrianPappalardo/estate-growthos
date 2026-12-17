@@ -61,7 +61,7 @@ function LeadliPage() {
 
   return (
     <div className="min-h-screen bg-[#fcfbf8] text-slate-900 font-sans selection:bg-amber-200 selection:text-slate-900">
-      <Leadli2Banner />
+      <Leadli2Banner persistent />
 
       {/* 1. HEADER */}
       <header className="sticky top-0 z-40 bg-[#fcfbf8]/95 backdrop-blur-md border-b border-slate-200/80 transition-all">

@@ -219,7 +219,13 @@ export function Customize() {
               </span>
             </>
           }
-          intro="Leadli 2.0 starts with the shape of your business, not ours. Rebuild the sidebar so the work you touch every day is one click away — then build custom objects so your CRM holds what you actually keep track of."
+          intro={
+            <>
+              <strong className="font-bold text-[var(--v2-text)]">Customize everything.</strong>{" "}
+              From the sidebar navigation to the types of information you store in your CRM, Leadli
+              can handle everything you throw at it.
+            </>
+          }
         />
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

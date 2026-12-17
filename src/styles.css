@@ -87,6 +87,32 @@
   --v2-text: oklch(0.97 0.008 275);
   --v2-muted: oklch(0.72 0.02 275);
   --v2-border: oklch(0.27 0.03 272);
+
+  /* Leadli 2.0 — in-product mockup palette */
+  --v2-green: oklch(0.78 0.16 152);
+  --v2-amber: oklch(0.82 0.15 85);
+  --v2-rose: oklch(0.72 0.17 12);
+  --v2-blue: oklch(0.74 0.14 250);
+  --v2-teal: oklch(0.78 0.12 190);
+
+  --v2-ui-bg: oklch(0.15 0.022 272);
+  --v2-ui-panel: oklch(0.19 0.026 272);
+  --v2-ui-panel-2: oklch(0.23 0.03 272);
+  --v2-ui-line: oklch(0.29 0.028 272);
+  --v2-ui-muted: oklch(0.66 0.02 272);
+
+  /* Leadli 2.0 — in-product mockup surfaces */
+  --v2-ui-bg: oklch(0.155 0.022 274);
+  --v2-ui-panel: oklch(0.195 0.026 274);
+  --v2-ui-panel-2: oklch(0.235 0.03 274);
+  --v2-ui-line: oklch(0.31 0.028 274);
+  --v2-ui-text: oklch(0.96 0.008 275);
+  --v2-ui-muted: oklch(0.68 0.02 275);
+  --v2-green: oklch(0.79 0.15 158);
+  --v2-amber: oklch(0.83 0.15 85);
+  --v2-rose: oklch(0.71 0.17 18);
+  --v2-blue: oklch(0.73 0.14 250);
+  --v2-teal: oklch(0.78 0.12 195);
 }
 
 @layer base {
@@ -710,4 +736,71 @@
 .tiq-nav-link.is-active {
   color: #2b56e1;
   font-weight: 700;
+}
+
+/* ── Leadli 2.0 release page — motion for in-product mockups ── */
+
+@keyframes v2-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.v2-flow {
+  stroke-dasharray: 4 6;
+  animation: v2-flow 1.6s linear infinite;
+}
+
+@keyframes v2-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+.v2-scan {
+  animation: v2-scan 5s ease-in-out infinite;
+}
+
+@keyframes v2-tick {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.v2-tick {
+  animation: v2-tick 2s ease-in-out infinite;
+}
+
+@keyframes v2-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.v2-grow {
+  transform-origin: left;
+  animation: v2-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-flow,
+  .v2-scan,
+  .v2-tick,
+  .v2-grow {
+    animation: none !important;
+  }
 }

@@ -188,12 +188,13 @@ export function AiStaff({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
             </span>
             <div>
               <div className="text-[13px] font-black text-[var(--v2-text)]">
-                All seven, flat rate
+                All seven, usage included
               </div>
               <p className="mt-1 text-[12px] leading-relaxed text-[var(--v2-muted)]">
-                Unlimited AI across the whole workspace from{" "}
-                <span className="font-black text-[var(--v2-text)]">$40/mo</span> — not per seat, not
-                per credit, not per prompt.
+                Every account comes with generous AI usage — enough to keep all seven working. Power
+                users can upgrade affordably from{" "}
+                <span className="font-black text-[var(--v2-text)]">$40/mo</span> per workspace, not
+                per seat.
               </p>
             </div>
           </div>

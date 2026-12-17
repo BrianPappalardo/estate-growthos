@@ -138,7 +138,7 @@ export function Hero({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           {[
             { v: "2.6x", l: "Faster processing" },
             { v: "7", l: "AI teammates" },
-            { v: "$40", l: "Flat AI / workspace" },
+            { v: "Included", l: "Generous AI usage" },
           ].map((s) => (
             <div
               key={s.l}

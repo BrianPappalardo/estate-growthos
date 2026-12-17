@@ -39,29 +39,35 @@ export function AIPricingBlock({ onOpenDiscovery }: { onOpenDiscovery: () => voi
                 }}
               >
                 <Cpu className="w-3.5 h-3.5" />
-                Want to go unlimited?
+                AI usage included
               </div>
               <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--v2-text)] leading-[1.1]">
-                Unlimited AI for your whole workspace.
+                Generous AI usage, already in your account.
               </h2>
               <p className="mt-5 text-base sm:text-lg text-[var(--v2-muted)] leading-relaxed">
-                Turn on flat-rate AI across your entire team — no per-seat metering, no surprise
-                overages. Generate as much as your business needs. The new features above are
-                already free in your account; this is for when you want to take the AI further.
+                Every account includes a generous amount of AI usage across Ask AI, AI Studio,
+                Creator Studio, workflows, and AI email — enough for most teams to run their whole
+                day. If you&apos;re a power user, affordable upgrades are there for you, billed per
+                workspace instead of per seat. No surprise overages.
               </p>
 
-              <div className="mt-7 flex items-end gap-2">
-                <span className="text-5xl sm:text-6xl font-black v2-shimmer-text">$40</span>
-                <span className="text-xl font-bold text-[var(--v2-muted)] mb-1">/mo</span>
-                <span className="text-sm text-[var(--v2-muted)] mb-2 ml-2">per workspace</span>
+              <div className="mt-7">
+                <div className="text-[11px] font-black uppercase tracking-[0.16em] text-[var(--v2-muted)] mb-1">
+                  Power-user upgrade from
+                </div>
+                <div className="flex items-end gap-2">
+                  <span className="text-5xl sm:text-6xl font-black v2-shimmer-text">$40</span>
+                  <span className="text-xl font-bold text-[var(--v2-muted)] mb-1">/mo</span>
+                  <span className="text-sm text-[var(--v2-muted)] mb-2 ml-2">per workspace</span>
+                </div>
               </div>
             </div>
 
             <ul className="space-y-3.5">
               {[
-                "Unlimited AI generation across the workspace",
+                "Generous AI usage included in every account",
                 "Ask AI, AI Studio, Creator Studio, workflows & AI email",
-                "No per-seat AI metering — one flat rate",
+                "Affordable upgrades for power users — per workspace, not per seat",
                 "Managed agents & Conversation AI stay premium add-ons",
               ].map((t) => (
                 <li
@@ -92,7 +98,7 @@ export function AIPricingBlock({ onOpenDiscovery }: { onOpenDiscovery: () => voi
                   className="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm transition-all cursor-pointer"
                   style={{ background: "var(--v2-electric)", color: "#06243a" }}
                 >
-                  Talk to us about unlimited AI
+                  Talk to us about AI usage
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </li>

@@ -42,7 +42,7 @@ export function AIPricingBlock({ onOpenDiscovery }: { onOpenDiscovery: () => voi
                 AI usage included
               </div>
               <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--v2-text)] leading-[1.1]">
-                Generous AI usage, already in your account.
+                Generous AI usage, already included in your account.
               </h2>
               <p className="mt-5 text-base sm:text-lg text-[var(--v2-muted)] leading-relaxed">
                 Every account includes a generous amount of AI usage across Ask AI, AI Studio,
@@ -65,7 +65,7 @@ export function AIPricingBlock({ onOpenDiscovery }: { onOpenDiscovery: () => voi
 
             <ul className="space-y-3.5">
               {[
-                "Generous AI usage included in every account",
+                "Included in every account — no separate AI subscription",
                 "Ask AI, AI Studio, Creator Studio, workflows & AI email",
                 "Affordable upgrades for power users — per workspace, not per seat",
                 "Managed agents & Conversation AI stay premium add-ons",

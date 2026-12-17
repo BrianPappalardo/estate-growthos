@@ -10,7 +10,7 @@ export const Route = createFileRoute("/whats-new")({
       {
         name: "description",
         content:
-          "You already know how Leadli gets you clients. Now it runs the whole business — custom objects, projects, tickets with SLAs, industry operations, loyalty and rewards, meeting rooms, and a staff of AI.",
+          "You already use Leadli to market your business and close the sale. Now manage everything that comes after — custom objects, projects, tickets with SLAs, industry operations, loyalty and rewards, meeting rooms, and a staff of AI.",
       },
       {
         property: "og:title",

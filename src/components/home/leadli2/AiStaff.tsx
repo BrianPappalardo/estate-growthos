@@ -126,7 +126,7 @@ export function AiStaff({ onOpenDiscovery }: { onOpenDiscovery: () => void }) {
           eyebrow="07 · Staff it with AI"
           title={
             <>
-              Not a chatbot. <span style={{ color: "var(--v2-violet)" }}>A staff.</span>
+              Not a chatbot. <span style={{ color: "var(--v2-violet)" }}>An AI Employee.</span>
             </>
           }
           intro="Seven AI roles, each doing a job you're currently paying a subscription — or a person — to do. They work inside the same records your team works in, so nothing has to be copied, pasted, or explained twice."

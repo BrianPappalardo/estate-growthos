@@ -401,8 +401,7 @@ export function Operate() {
           eyebrow="02 · Run it"
           title={
             <>
-              The work after the sale is{" "}
-              <span style={{ color: "var(--v2-accent)" }}>still the business.</span>
+              Automation <span style={{ color: "var(--v2-accent)" }}>after the sale.</span>
             </>
           }
           intro="Most systems stop at the signed engagement letter. Leadli 2.0 picks it up from there — projects, tickets, and service targets, all sitting on the same contact record the work belongs to."

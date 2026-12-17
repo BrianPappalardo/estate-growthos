@@ -228,11 +228,24 @@ export function Industry() {
           eyebrow="03 · Fit it to your industry"
           title={
             <>
-              Not a generic CRM wearing{" "}
-              <span style={{ color: "var(--v2-accent)" }}>your industry&apos;s name.</span>
+              Not a generic CRM wearing your industry&apos;s name.
+              <br />
+              <span style={{ color: "var(--v2-accent)" }}>Built for your industry.</span>
             </>
           }
-          intro="Some businesses sell appointments. Some sell tables, and some sell jobs on a truck route. Leadli 2.0 ships operating systems built for the vertical — floor plans, online ordering, dispatch, and routing — not a template you have to bend into shape."
+          intro={
+            <>
+              <span className="block">
+                Some businesses sell appointments. Some sell tables, and some sell jobs on a truck
+                route. Leadli 2.0 ships operating systems built for the vertical — floor plans,
+                online ordering, dispatch, and routing — not a template you have to bend into shape.
+              </span>
+              <span className="mt-4 block font-bold text-[var(--v2-text)]">
+                Whether you sell appointments, tables, jobs on a truck route, or anything else,
+                Leadli is your AI-Powered Operating System.
+              </span>
+            </>
+          }
         />
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">

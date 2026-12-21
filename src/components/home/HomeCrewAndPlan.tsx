@@ -187,6 +187,16 @@ export function HomeFooter({ onOpenDiscovery }: { onOpenDiscovery: () => void })
                 </Link>
               </li>
               <li>
+                <Link to="/professional-services" className="text-slate-600 hover:text-[#3344b8]">
+                  Professional Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/field-services" className="text-slate-600 hover:text-[#3344b8]">
+                  Field Services
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://flyingleapstudio.com/leadli/"
                   target="_blank"

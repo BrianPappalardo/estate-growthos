@@ -79,6 +79,15 @@ function FlyingLeapHomePage() {
               <span>Estate Planning</span>
             </Link>
             <Link
+              to="/professional-services"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              Professional Services
+            </Link>
+            <Link to="/field-services" className="text-white/80 hover:text-white transition-colors">
+              Field Services
+            </Link>
+            <Link
               to="/leadli"
               className="text-white/80 hover:text-white transition-colors font-medium"
             >

@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EstatePlanningRouteImport } from './routes/estate-planning'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as FieldServicesRouteImport } from './routes/field-services'
 import { Route as LeadliRouteImport } from './routes/leadli'
 import { Route as Leadli1RouteImport } from './routes/leadli-1'
 import { Route as Leadli2RouteImport } from './routes/leadli-2'
 import { Route as Leadli3RouteImport } from './routes/leadli-3'
+import { Route as ProfessionalServicesRouteImport } from './routes/professional-services'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SowellTrafficiqDemoRouteImport } from './routes/sowell-trafficiq-demo'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
@@ -40,6 +42,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FieldServicesRoute = FieldServicesRouteImport.update({
+  id: '/field-services',
+  path: '/field-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadliRoute = LeadliRouteImport.update({
   id: '/leadli',
   path: '/leadli',
@@ -58,6 +65,11 @@ const Leadli2Route = Leadli2RouteImport.update({
 const Leadli3Route = Leadli3RouteImport.update({
   id: '/leadli-3',
   path: '/leadli-3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfessionalServicesRoute = ProfessionalServicesRouteImport.update({
+  id: '/professional-services',
+  path: '/professional-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -105,10 +117,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/estate-planning': typeof EstatePlanningRoute
   '/features': typeof FeaturesRoute
+  '/field-services': typeof FieldServicesRoute
   '/leadli': typeof LeadliRouteWithChildren
   '/leadli-1': typeof Leadli1Route
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
+  '/professional-services': typeof ProfessionalServicesRoute
   '/signup': typeof SignupRoute
   '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
@@ -122,9 +136,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/estate-planning': typeof EstatePlanningRoute
   '/features': typeof FeaturesRoute
+  '/field-services': typeof FieldServicesRoute
   '/leadli-1': typeof Leadli1Route
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
+  '/professional-services': typeof ProfessionalServicesRoute
   '/signup': typeof SignupRoute
   '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
@@ -139,10 +155,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/estate-planning': typeof EstatePlanningRoute
   '/features': typeof FeaturesRoute
+  '/field-services': typeof FieldServicesRoute
   '/leadli': typeof LeadliRouteWithChildren
   '/leadli-1': typeof Leadli1Route
   '/leadli-2': typeof Leadli2Route
   '/leadli-3': typeof Leadli3Route
+  '/professional-services': typeof ProfessionalServicesRoute
   '/signup': typeof SignupRoute
   '/sowell-trafficiq-demo': typeof SowellTrafficiqDemoRoute
   '/thank-you': typeof ThankYouRoute
@@ -158,10 +176,12 @@ export interface FileRouteTypes {
     | '/'
     | '/estate-planning'
     | '/features'
+    | '/field-services'
     | '/leadli'
     | '/leadli-1'
     | '/leadli-2'
     | '/leadli-3'
+    | '/professional-services'
     | '/signup'
     | '/sowell-trafficiq-demo'
     | '/thank-you'
@@ -175,9 +195,11 @@ export interface FileRouteTypes {
     | '/'
     | '/estate-planning'
     | '/features'
+    | '/field-services'
     | '/leadli-1'
     | '/leadli-2'
     | '/leadli-3'
+    | '/professional-services'
     | '/signup'
     | '/sowell-trafficiq-demo'
     | '/thank-you'
@@ -191,10 +213,12 @@ export interface FileRouteTypes {
     | '/'
     | '/estate-planning'
     | '/features'
+    | '/field-services'
     | '/leadli'
     | '/leadli-1'
     | '/leadli-2'
     | '/leadli-3'
+    | '/professional-services'
     | '/signup'
     | '/sowell-trafficiq-demo'
     | '/thank-you'
@@ -209,10 +233,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EstatePlanningRoute: typeof EstatePlanningRoute
   FeaturesRoute: typeof FeaturesRoute
+  FieldServicesRoute: typeof FieldServicesRoute
   LeadliRoute: typeof LeadliRouteWithChildren
   Leadli1Route: typeof Leadli1Route
   Leadli2Route: typeof Leadli2Route
   Leadli3Route: typeof Leadli3Route
+  ProfessionalServicesRoute: typeof ProfessionalServicesRoute
   SignupRoute: typeof SignupRoute
   SowellTrafficiqDemoRoute: typeof SowellTrafficiqDemoRoute
   ThankYouRoute: typeof ThankYouRoute
@@ -244,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/field-services': {
+      id: '/field-services'
+      path: '/field-services'
+      fullPath: '/field-services'
+      preLoaderRoute: typeof FieldServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leadli': {
       id: '/leadli'
       path: '/leadli'
@@ -270,6 +303,13 @@ declare module '@tanstack/react-router' {
       path: '/leadli-3'
       fullPath: '/leadli-3'
       preLoaderRoute: typeof Leadli3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/professional-services': {
+      id: '/professional-services'
+      path: '/professional-services'
+      fullPath: '/professional-services'
+      preLoaderRoute: typeof ProfessionalServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -348,10 +388,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EstatePlanningRoute: EstatePlanningRoute,
   FeaturesRoute: FeaturesRoute,
+  FieldServicesRoute: FieldServicesRoute,
   LeadliRoute: LeadliRouteWithChildren,
   Leadli1Route: Leadli1Route,
   Leadli2Route: Leadli2Route,
   Leadli3Route: Leadli3Route,
+  ProfessionalServicesRoute: ProfessionalServicesRoute,
   SignupRoute: SignupRoute,
   SowellTrafficiqDemoRoute: SowellTrafficiqDemoRoute,
   ThankYouRoute: ThankYouRoute,
